@@ -1,5 +1,5 @@
 # Project brief
-
+written by Eline
 The short description of your site: who it is for and what it does. Its reader has never seen your
 site, so write what a stranger needs to understand it. Keep the brief
 to one page; the details belong in `docs/requirements.md`.
@@ -30,10 +30,10 @@ made-up city library. It runs author talks, a reading group and story hours for 
 
 </td></tr></table>
 
-- **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
-- **Who runs it:** TODO:
-- **What it offers:** TODO:
-- **Real or made up:** TODO:
+- **The promise:** Our Tennis club helps recreational tennis players to find and reserve a suitable tennis court, so that the club can manage its court availability and reservations efficiently.
+- **Who runs it:** A fictional tennis club managed by a small team responsible for court reservations and daily operations.
+- **What it offers:** Tennis courts with different characteristics, available for reservation at specific dates and times.
+- **Real or made up:** made up
 
 ## Its users
 
@@ -53,17 +53,18 @@ count them at two events.
 
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Recreational tennis players | Find and reserve an available tennis court. | A saved reservation with a confirmed date, time and court |
+| A saved reservation with a confirmed date, time and court | View reservations and manage court availability | An overview of bookings and available courts |
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| https://playtomic.be/tennis/ | 1 december 2026 | Users can explore tennis courts and different playing surfaces, which makes court characteristics useful information when choosing where to play. |
+| https://www.tennisenpadelvlaanderen.be/tennis | 1 december 2026 | Court reservations can be organised around selecting a date and an available time slot. |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| TODO: | TODO: |
+| Whether users understand the reservation process without assistance | Observe users completing a test booking during the first usability test |
+| Which court characteristics matter most to potential users | Ask potential users before finalising the court filters and information pages |
 
 ## The two tasks, ranked
 
@@ -88,16 +89,15 @@ tells the library how many people are coming.
 
 </td></tr></table>
 
-1. **Task 1 (the primary task):** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-2. **Task 2:** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-
-**Why task 1 must work first:** TODO: two or three sentences
+1. **Task 1 (the primary task):** reserve an available tennis court
+   - **Type:** transactional
+   - **Outcome:** The user has a saved reservation for a selected court, date and time, and receives a clear on-screen confirmation
+   - **When it fails:** The user cannot reliably secure a court, and the tennis centre cannot accurately manage reservations.
+2. **Task 2:** Find a suitable tennis court by filtering the available options
+   - **Type:** informational
+   - **Outcome:** The user finds courts matching their preferences and can compare their characteristics and availability.
+   - **When it fails:** Users may have difficulty identifying a suitable court and may abandon the booking process.
+**Why task 1 must work first:** The reservation function is the main purpose of the website. Users must be able to book an available court reliably before the tennis centre can depend on the website to manage reservations. The informational task supports this process by helping users choose the right court.
 
 ## Constraints
 
@@ -114,7 +114,7 @@ people, time and budget. If you have nothing to add, write "None".
 - Test data only: made-up names, e-mail addresses and bookings, never real personal data.
 - No payments.
 - Free plans only.
-- TODO: add any other constraint your project has, or write "None".
+- none
 
 ## Not in this version
 
@@ -131,5 +131,6 @@ events are full more than a week before they take place.
 
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Online payments | We found no need for it yet. You can pay at the counter | When the club grows a lot. |
+| Automatic e-mail confirmations | On-screen confirmation is sufficient. | If it becomes unclear whether customers have booked it correctly. |
+| Players accounts and membership subscriptions | We want a recreational space, where people with and without experience can book a court | We get a high demand for it. |
