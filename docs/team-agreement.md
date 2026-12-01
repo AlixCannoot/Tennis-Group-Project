@@ -42,7 +42,7 @@ A pull request is ready to merge when:
 We merge our own pull requests and wait for the checks first. We ask a teammate for a review when a change touches the booking form or the content model.
 Our own rule: a change to the booking form is tried once with a fully booked time slot before it is merged.
 
-## AI note
+## The AI note
 
 Every pull request that changes code has the section "AI note: what I asked AI, and what I checked", with that exact heading.
 
