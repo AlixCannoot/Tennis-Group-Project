@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   // after it (src/content/campus-cycle.ts, SITE_TITLE).
   title: SITE_TITLE,
   description:
-    'Campus Cycle: bicycle maintenance workshops and a repair clinic at the college. A fictional example site for the course Building better websites.',
+    'Tennis club Grand Slam rents out indoor and outdoor tennis courts. Find a court that suits you and book a time slot online.',
 }
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
