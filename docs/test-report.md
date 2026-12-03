@@ -122,5 +122,4 @@ because of it. One or two rows are enough.
 | Not tested | What could go wrong because of it |
 | --- | --- |
 External participant outside the team | Someone unfamiliar with our site may interpret navigation labels or court descriptions differently than a team member did in the self-test. |
-| Keyboard-only navigation and phone viewport (390 px) | Focus order or form spacing on narrow mobile screens could make selecting a time slot or reading validation messages harder. |
-| Screen reader on a mobile browser | A user relying on VoiceOver or TalkBack might miss how the helper text and validation error are announced together on the booking form. |
+| Keyboard-only navigation (without mouse or trackpad) | Focus order or visible focus rings could make tabbing through time slots, form fields, and buttons difficult. |
