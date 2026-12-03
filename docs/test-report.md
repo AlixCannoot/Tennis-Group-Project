@@ -1,5 +1,7 @@
 # Test report
 
+Written by Gitte
+
 What you learned by watching people use your site. It is read by whoever decides whether the site can
 go live, and later by whoever improves it.
 
@@ -35,13 +37,13 @@ library. Date of the test: 6 May 2026.
 
 </td></tr></table>
 
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
+- Task: "Book a tennis court for next Saturday. Use made-up details."
+- Who took part: Self-test by one team member (Gitte) in a private browser window; nobody outside the team was watched for this first round.
+- Success: A tennis court booking is completed from start to finish on the live site without errors, shows the confirmation page, and appears in `/admin` under Bookings.
+- Version of the site: The live site (`https://tennis-group-project.vercel.app`), before pull request #9.
+- Device and browser: MacBook Air with Safari (private window, laptop viewport).
+- Place: At home (remote self-test).
+- Date of the test: 3 December 2026
 
 ## What we saw
 
@@ -59,7 +61,8 @@ would ask; we watched one person.
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
+| 1 | At the optional "Number of players (optional)" input on the booking form, the tester paused before typing because the empty input field did not show how many players are allowed per court (1 to 4). | Without helper text or an example placeholder, users cannot tell whether a court booking supports singles (2), doubles (4), or larger groups until they submit an invalid number and trigger an error. | Whether external players would guess 1–4 immediately from tennis conventions or also hesitate; only one team member was watched. |
+| 2 | On the courts overview page, available equipment (such as rental rackets or the ball machine) is only visible after clicking into each individual court's detail page. | Users who want a specific piece of equipment have to open multiple court pages one by one to check availability. | How often users filter their court choice by equipment rather than by date and time slot. |
 
 ## What we changed, and the retest
 
@@ -79,10 +82,12 @@ and a child without asking.
 
 </td></tr></table>
 
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
+Finding: 1
+- Fixed or not fixed: Fixed, because clarifying input constraints prevents avoidable validation errors during the primary booking task.
+- What we changed: Added visible helper text ("Enter 1 to 4 players (e.g. 2 for singles, 4 for doubles).") linked via `aria-describedby` and a `placeholder="2"` attribute to the optional player-count field in `src/components/site/BookingForm.tsx`.
+- Pull request: #9
+- Retest: Planned before the final hand-in with a fellow learner outside the team to verify the updated booking form and test our second user task.
+
 
 ## The release check
 
@@ -99,9 +104,9 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 
 </td></tr></table>
 
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
+- **Device and browser:** MacBook Air with Safari and iPhone with Safari (full two-task check not run yet).
+- **What we found with the keyboard only, and at phone width:** At phone width, the court overview and booking form layout display cleanly without sideways scrolling; keyboard-only navigation and the second user task are not run yet.
+- **Our decision:** Not run yet (planned for the final hand-in once both user tasks are complete).
 
 ## Not tested yet
 
@@ -116,4 +121,6 @@ because of it. One or two rows are enough.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| TODO: | TODO: |
+External participant outside the team | Someone unfamiliar with our site may interpret navigation labels or court descriptions differently than a team member did in the self-test. |
+| Keyboard-only navigation and phone viewport (390 px) | Focus order or form spacing on narrow mobile screens could make selecting a time slot or reading validation messages harder. |
+| Screen reader on a mobile browser | A user relying on VoiceOver or TalkBack might miss how the helper text and validation error are announced together on the booking form. |
