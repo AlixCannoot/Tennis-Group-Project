@@ -88,8 +88,8 @@ laptop, the cards are three in a row and the filters stay visible on the left.
 | --- | --- | --- |
 | **Home (`/`)** | The hero card stacks the title, "Book a court" button, and photo vertically in one column. The booking card, "Good to know" box, and footer sections also stack vertically with full-width padding. | The hero card uses a 2-column grid (text on the left, photo on the right), followed by centred content cards (`max-width: 960px`) and a 2-column footer. |
 | **Courts overview (`/courts`)** | Filter controls and tennis court cards stack in a single vertical column with full-width buttons so there is no horizontal scrolling. | Court cards are arranged side by side in a multi-column grid with filters clearly accessible above the list. |
-| **Court detail & booking (`/courts/[slug]`)** | Court summary, facilities list, and the reservation form stack vertically in one column with full-width time slot buttons. | Court information and facilities sit alongside the reservation form so players can view court details while booking. |
-| **Facilities (`/facilities/[slug]`)** | Facility title and description sit above a single-column list of linked tennis courts. | Clean centred text layout listing all tennis courts that offer that specific facility. |
+| **Court detail & booking (`/courts/[slug]`)** | Court summary, equipment list, and the reservation form stack vertically in one column with full-width time slot buttons. | Court information and available equipment sit alongside the reservation form so players can view court details while booking. |
+| **Equipment (`/equipment/[slug]`)** | Equipment title and description sit above a single-column list of linked tennis courts. | Clean centred text layout listing all tennis courts that offer that specific piece of equipment. |
 
 ## The principles we applied
 
@@ -142,9 +142,9 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 
 | State | What the user sees |
 | --- | --- |
-| Empty | Available time slots can be selected (booked slots are marked "Full"). Required fields (time slot, name, `.example` e-mail address) and optional fields (group size / note) each have a persistent visible label above the input. |
+| Empty | Available time slots can be selected (booked slots are marked "Full"). Required fields (time slot, name, `.example` e-mail address) and optional fields (number of players with helper text "Enter 1 to 4 players (e.g. 2 for singles, 4 for doubles)." and note) each have a persistent visible label above the input. |
 | Pending | The submit button changes to "Saving your reservation…" and is disabled so the player cannot submit twice while waiting. |
-| Invalid | If a required field is empty or the e-mail address is invalid, an error message appears directly under that field explaining what to fix, while all other typed values remain intact. |
+| Invalid | If a required field is empty, the e-mail address is invalid, or the number of players is outside 1–4, an error message appears directly under that field explaining what to fix, while all other typed values remain intact. |
 | Full | If another player booked the chosen slot while the form was being filled in, an alert explains that the slot is now full, updates the slot label to "Full", and preserves the user's name and e-mail address. |
 | Failed | If the network or server fails, a clear message states that the reservation was not saved and invites the user to try again without losing their entered values. |
 | Repeated | Clicking submit twice rapidly or resubmitting the same request is blocked while pending and prevented from creating duplicate bookings. |
@@ -162,5 +162,5 @@ first. We kept the starter's form layout, because most of our users reserve on a
 
 </td></tr></table>
 
-- **What differs from the starter:** We customised the brand identity for **Tennis Club Grand Slam**, rewrote the hero, booking card, and footer copy for recreational tennis players, added tennis court and facility pages (`/courts`, `/facilities`), and replaced the starter's bicycle photography, favicon, and repair notes with tennis-specific content.
+- **What differs from the starter:** We customised the brand identity for **Tennis Club Grand Slam**, rewrote the hero, booking card, and footer copy for recreational tennis players, added tennis court and equipment pages (`/courts`, `/equipment`) with a many-to-many link, added a court capacity and player-count field, and updated the copy to fit tennis bookings (while keeping the starter's placeholder hero photography for now).
 - **What we kept from the starter, and why it fits our users:** We kept the starter's high-contrast navy-on-mint/white card system, rounded containers with offset accent shadows, and single-column form layout because the strong visual contrast and large touch targets work well for players booking a court on their phone.
