@@ -54,10 +54,10 @@ export function useSentValues(): BookingValues {
 }
 
 /**
- * Sends the form to the server (saveBooking). When the server cannot be reached at all (the
- * connection dropped, or the answer got lost), the call fails: instead of an error page, the form
- * then gets a "lost" answer and keeps everything the user typed, and the same requestId. If the
- * booking was in fact saved, sending it again returns that same booking (createBooking.ts, step 3).
+- Sends the form to the server (saveBooking). When the server cannot be reached at all (the
+- connection dropped, or the answer got lost), the call fails: instead of an error page, the form
+- then gets a "lost" answer and keeps everything the user typed, and the same requestId. If the
+- booking was in fact saved, sending it again returns that same booking (createBooking.ts, step 3).
  */
 async function sendBooking(previous: BookingResult | null, formData: FormData): Promise<BookingResult> {
   try {
@@ -135,6 +135,14 @@ export function BookingForm(props: BookingFormProps) {
           </Label>
           <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={values.email} className="scroll-mt-16" {...problem('email')} />
           {errors.email && <FieldError id="email-error">{errors.email}</FieldError>}
+        </div>
+
+        <div className="grid gap-2">
+          <Label htmlFor="groupSize">
+            Number of players <span className="font-normal text-ink-soft">(optional)</span>
+          </Label>
+          <Input id="groupSize" name="groupSize" type="number" inputMode="numeric" min={1} max={4} defaultValue={values.groupSize} className="scroll-mt-16" {...problem('groupSize')} />
+          {errors.groupSize && <FieldError id="groupSize-error">{errors.groupSize}</FieldError>}
         </div>
 
         <div className="grid gap-2">
