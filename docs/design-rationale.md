@@ -162,6 +162,5 @@ first. We kept the starter's form layout, because most of our users reserve on a
 
 </td></tr></table>
 
-- **What differs from the starter:**  We customised the brand identity for **Tennis Club Grand Slam**, rewrote the hero, booking card, and footer copy for recreational tennis players, added tennis court and facility pages (`/courts`, `/facilities`), and replaced the starter's bicycle photography, favicon, and repair notes with tennis-specific content.
 - **What differs from the starter:** We customised the brand identity for **Tennis Club Grand Slam**, rewrote the hero, booking card, and footer copy for recreational tennis players, added tennis court and facility pages (`/courts`, `/facilities`), and replaced the starter's bicycle photography, favicon, and repair notes with tennis-specific content.
 - **What we kept from the starter, and why it fits our users:** We kept the starter's high-contrast navy-on-mint/white card system, rounded containers with offset accent shadows, and single-column form layout because the strong visual contrast and large touch targets work well for players booking a court on their phone.
