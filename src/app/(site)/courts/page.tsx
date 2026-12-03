@@ -1,4 +1,4 @@
-// The repair clinic's list page, where the menu's "Repair clinic" link goes. It lists every clinic
+// The Tennis courts's list page, where the menu's "Tennis courts" link goes. It lists every clinic
 // with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
 // explains what the clinic will be, instead of showing an empty page.
 import type { Metadata } from 'next'

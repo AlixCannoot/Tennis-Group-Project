@@ -1,4 +1,4 @@
-// One clinic's page, /courtss/<slug>: example task 2, "book a clinic slot". It shows the clinic and
+// One clinic's page, /courts/<slug>: example task 2, "book a clinic slot". It shows the clinic and
 // the booking form with the time slots that have not started yet and their places left.
 // The checks and the save are in src/tasks/book-slot/ (see its README.md).
 //
