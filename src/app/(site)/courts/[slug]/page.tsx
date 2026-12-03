@@ -148,7 +148,7 @@ export default async function ClinicPage({ params }: Props) {
 </ul>
 </section>
 )}
-          <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
+<section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
             <h2 id="book" className="text-2xl">Book a time slot</h2>
             {slots.length === 0 ? (
               <Notice tone="warning" label="No times yet">
