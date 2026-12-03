@@ -1,4 +1,5 @@
 # Decision: analytics
+written by Alix, Gitte
 
 Whether the site measures how it is used, and with which tool. Its reader comes later, with one
 question: can I change this, and what happens if I do? The starter's
@@ -26,8 +27,8 @@ many people who open an event's page go on to reserve a seat (requirement R1).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Should we measure how visitors use the Tennis Club Grand Slam website, and with which analytics tool? 
+- **The need or requirement behind it:** The club wants to see how many players visit the home page and browse the tennis courts overview (`/courts`) so we know whether players actually reach the court booking pages.
 
 ## Options considered
 
@@ -45,8 +46,9 @@ opens an event's page.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No analytics | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| **No analytics** | Complete privacy with zero tracking and no setup work, but no insight into how many visitors view our courts or drop off before booking. | Free (EUR 0) and zero maintenance time, at the cost of having no usage data at all. |
+| **Vercel Web Analytics** | Basic privacy-friendly page view counts and top-visited pages (such as `/` and `/courts`) integrated directly into our existing Vercel hosting dashboard. | Free (EUR 0) on Vercel's Hobby plan (up to 50,000 events/month) and ~10 minutes to enable, with no custom event tracking on the free tier. |
+| **Self-hosted Matomo** | Detailed visitor statistics, custom funnel goals, and full data ownership without third-party cloud limits. | Free software, but requires setting up and maintaining a separate server and database (high setup and maintenance time). |
 
 ## The decision
 
@@ -63,10 +65,10 @@ the browser's Network tab open, and saw the request named `view` that records a 
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+**We chose:** We chose **Vercel Web Analytics** because it requires no extra hosting or third-party account and respects visitor privacy without needing a cookie banner.
+- **What we installed, and where its settings are:** Not installed yet (will be enabled via `NEXT_PUBLIC_ANALYTICS=vercel` in `.env.production` and the Analytics tab in Vercel).
+- **How we checked that it does what we expected:** Not installed yet (will be verified via the browser's Network tab for `script.js` and `view` requests after deployment).
+- **Who took part in the decision:** Team 10 (Gitte, Alix, and the rest of the team).
 
 ## Why
 
@@ -81,8 +83,11 @@ will answer our question.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:**
+  - Our site is already deployed on Vercel and the starter template includes built-in support for Vercel Web Analytics via `src/lib/analytics.ts`, which keeps setup fast and reliable.
+  - Vercel's documentation confirms that Vercel Web Analytics does not use cookies and anonymizes visitor data, meaning we do not need an intrusive cookie consent banner on our club site.
+  - Vercel's Hobby plan includes Web Analytics at no financial cost for small projects.
+- **What this evidence cannot tell us:** Documentation and pricing pages cannot tell us whether simple page views alone will be enough to diagnose why a user might abandon the court booking form halfway through.
 
 ## Consequences
 
@@ -96,11 +101,11 @@ leave the tool, we remove the setting and switch Analytics off in Vercel.
 
 </td></tr></table>
 
-- **Its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO: what you cannot learn, and what the free plan leaves out
-- **How we could leave the tool later:** TODO:
-- **The data it collects about our users, and whether it needs a cookie banner:** TODO:
+- **Its cost in money and in time:** EUR 0 per month on Vercel's free Hobby tier, and roughly 10–15 minutes to configure and verify.
+- **Who maintains it:** The team member responsible for Vercel deployment and integrations (and after handover, the club's website maintainer).
+- **What we give up:** On the free plan we only see page views, referrers, and device types—we cannot track custom conversion events such as completed court reservations or filter clicks.
+- **How we could leave the tool later:** Remove `NEXT_PUBLIC_ANALYTICS=vercel` from `.env.production` (or set it to empty) and click Disable on the Analytics tab in the Vercel project dashboard.
+- **The data it collects about our users, and whether it needs a cookie banner:** It collects anonymized page URLs, referrer headers, browser/OS type, and country without storing cookies or persistent personal identifiers, so no cookie banner is required.
 
 ## Facts read on
 
@@ -115,7 +120,9 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Vercel Web Analytics Overview | https://vercel.com/docs/analytics | 3 December 2026 |
+| Vercel Web Analytics Pricing & Limits | https://vercel.com/docs/analytics/limits-and-pricing | 3 December 2026 |
+| Vercel Web Analytics Privacy & Compliance | https://vercel.com/docs/analytics/privacy-policy | 3 December 2026 |
 
 ## Review when
 
@@ -129,4 +136,4 @@ because the free plan cannot answer that.
 
 </td></tr></table>
 
-TODO: when to review it.
+We will review this decision if Tennis Club Grand Slam wants to measure exact conversion rates from court detail pages to completed reservations, or if monthly traffic exceeds the free Vercel Hobby plan limits.
