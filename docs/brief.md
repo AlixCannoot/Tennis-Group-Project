@@ -1,5 +1,5 @@
 # Project brief
-written by Eline
+written by Eline & Alix
 
 The short description of your site: who it is for and what it does. Its reader has never seen your
 site, so write what a stranger needs to understand it. Keep the brief
@@ -54,7 +54,7 @@ count them at two events.
 
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
-| Recreational tennis players | Find and reserve an available tennis court. | A saved reservation with a confirmed date, time and court |
+| Recreational tennis players | Find and reserve an available tennis court for a specific date and time slot. | A saved reservation with a confirmed date, time and court |
 | A saved reservation with a confirmed date, time and court | View reservations and manage court availability | An overview of bookings and available courts |
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
@@ -64,8 +64,8 @@ count them at two events.
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| Whether users understand the reservation process without assistance | Observe users completing a test booking during the first usability test |
-| Which court characteristics matter most to potential users | Ask potential users before finalising the court filters and information pages |
+| Whether first-time visitors notice which time slots are already full without getting confused | Tested during round 1 of usability testing (D6) and refined; we will retest after updating the booking flow.|
+|How easily users can combine court filters (such as surface and indoor/outdoor) when choosing a court| Observe users completing Task 2 during the second round of usability testing before the final hand-in.|
 
 ## The two tasks, ranked
 
