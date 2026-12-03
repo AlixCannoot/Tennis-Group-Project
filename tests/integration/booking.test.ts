@@ -449,7 +449,7 @@ describe('example task 2: book a clinic slot', () => {
         expect(html, String(ref)).toContain(CANT_SHOW)
         expect(html, String(ref)).not.toContain('Your booking is saved')
         expect(html, String(ref)).not.toMatch(/9 October|16 October|Test Person/)
-        expect(html, String(ref)).toContain('href="/clinics/test-clinic"')
+        expect(html, String(ref)).toContain('href="/courts/test-court"')
       }
     })
   })

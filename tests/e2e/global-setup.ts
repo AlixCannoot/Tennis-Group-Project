@@ -35,5 +35,5 @@ export default async function globalSetup() {
   process.env.E2E_FIXTURE = line.slice('E2E_FIXTURE='.length)
 
   const { clinic } = JSON.parse(process.env.E2E_FIXTURE) as { clinic: { slug: string } }
-  await warmUp(['/', ...(EXAMPLE.workshopPages ? ['/workshops'] : []), '/clinics', `/clinics/${clinic.slug}`])
+  await warmUp(['/', ...(EXAMPLE.workshopPages ? ['/workshops'] : []), '/courts', `/courts/${clinic.slug}`])
 }

@@ -28,8 +28,8 @@ const examplePages: PageToScan[] = [
         { name: 'a topic', path: '/topics/brakes-and-gears' },
       ]
     : []),
-  { name: 'clinics', path: '/clinics' },
-  { name: 'the clinic', path: () => `/clinics/${readFixture().clinic.slug}` },
+  { name: 'clinics', path: '/courts' },
+  { name: 'the clinic', path: () => `/courts/${readFixture().clinic.slug}` },
   { name: 'the confirmation', path: () => readFixture().confirmation },
   { name: 'about', path: '/about' },
   { name: 'privacy', path: '/privacy' },
