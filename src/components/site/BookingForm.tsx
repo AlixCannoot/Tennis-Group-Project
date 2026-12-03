@@ -121,12 +121,24 @@ export function BookingForm(props: BookingFormProps) {
         <SlotPicker slots={slots} selected={values.timeSlot} error={errors.timeSlot} />
 
         <div className="grid gap-2">
-          <Label htmlFor="name">
-            Your name <span className="font-normal text-ink-soft">(required)</span>
+          <Label htmlFor="groupSize">
+            Number of players <span className="font-normal text-ink-soft">(optional)</span>
           </Label>
-          {/* scroll-mt-16: a link from the error box scrolls the field into view with its label above. */}
-          <Input id="name" name="name" autoComplete="name" required defaultValue={values.name} className="scroll-mt-16" {...problem('name')} />
-          {errors.name && <FieldError id="name-error">{errors.name}</FieldError>}
+          <p id="groupSize-hint" className="text-ink-soft">Enter 1 to 4 players (e.g. 2 for singles, 4 for doubles).</p>
+          <Input
+            id="groupSize"
+            name="groupSize"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={4}
+            placeholder="2"
+            defaultValue={values.groupSize}
+            className="scroll-mt-16"
+            {...problem('groupSize')}
+            aria-describedby={errors.groupSize ? 'groupSize-hint groupSize-error' : 'groupSize-hint'}
+          />
+          {errors.groupSize && <FieldError id="groupSize-error">{errors.groupSize}</FieldError>}
         </div>
 
         <div className="grid gap-2">
