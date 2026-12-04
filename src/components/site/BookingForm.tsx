@@ -121,6 +121,22 @@ export function BookingForm(props: BookingFormProps) {
         <SlotPicker slots={slots} selected={values.timeSlot} error={errors.timeSlot} />
 
         <div className="grid gap-2">
+          <Label htmlFor="name">
+            Your name <span className="font-normal text-ink-soft">(required)</span>
+          </Label>
+          <Input id="name" name="name" type="text" autoComplete="name" required defaultValue={values.name} className="scroll-mt-16" {...problem('name')} />
+          {errors.name && <FieldError id="name-error">{errors.name}</FieldError>}
+        </div>
+
+        <div className="grid gap-2">
+          <Label htmlFor="email">
+            Your e-mail address <span className="font-normal text-ink-soft">(required)</span>
+          </Label>
+          <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={values.email} className="scroll-mt-16" {...problem('email')} />
+          {errors.email && <FieldError id="email-error">{errors.email}</FieldError>}
+        </div>
+
+        <div className="grid gap-2">
           <Label htmlFor="groupSize">
             Number of players <span className="font-normal text-ink-soft">(optional)</span>
           </Label>
@@ -138,22 +154,6 @@ export function BookingForm(props: BookingFormProps) {
             {...problem('groupSize')}
             aria-describedby={errors.groupSize ? 'groupSize-hint groupSize-error' : 'groupSize-hint'}
           />
-          {errors.groupSize && <FieldError id="groupSize-error">{errors.groupSize}</FieldError>}
-        </div>
-
-        <div className="grid gap-2">
-          <Label htmlFor="email">
-            Your e-mail address <span className="font-normal text-ink-soft">(required)</span>
-          </Label>
-          <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={values.email} className="scroll-mt-16" {...problem('email')} />
-          {errors.email && <FieldError id="email-error">{errors.email}</FieldError>}
-        </div>
-
-        <div className="grid gap-2">
-          <Label htmlFor="groupSize">
-            Number of players <span className="font-normal text-ink-soft">(optional)</span>
-          </Label>
-          <Input id="groupSize" name="groupSize" type="number" inputMode="numeric" min={1} max={4} defaultValue={values.groupSize} className="scroll-mt-16" {...problem('groupSize')} />
           {errors.groupSize && <FieldError id="groupSize-error">{errors.groupSize}</FieldError>}
         </div>
 
