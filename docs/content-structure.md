@@ -91,7 +91,7 @@ event's page lists its speakers, and each speaker's page lists their events.
 | Courts and Equipment | Many-to-many: one court can offer multiple types of equipment, and one type of equipment can be available at multiple courts. |
 
 - **Our many-to-many:** Courts and Equipment. Each Court detail page lists its associated equipment. Each Equipment detail page lists the courts where that equipment is available.
-- **Our drawing:** ![Our content model](content-model.png)
+- **Our drawing:** ![Our content model](IMG20261204171903.jpg)
 
 ## Sitemap
 
