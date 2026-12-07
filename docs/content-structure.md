@@ -155,7 +155,7 @@ steps on the live site without asking you.
 
 </td></tr></table>
 
-**Task 1:** TODO: the name of your primary task
+**Task 1:** Book a court
 
 1. On the home page, the user selects **"Book a court"** or **"Courts"** in the main menu. The Courts overview opens.
 2. On the Courts overview page (`/courts`), the user sees the available courts and their basic information. The user selects a suitable court by opening its detail page or choosing **"Book a time slot"**.
@@ -167,7 +167,7 @@ steps on the live site without asking you.
 **Outcome:** The user has successfully reserved an available tennis court and receives an on-screen confirmation showing the relevant booking details.
 
 
-**Task 2:** TODO: the name of your second task
+**Task 2:** Filter
 
 1. On the home page, the user selects **"Courts"** in the main menu or **"Book a court"**. The Courts overview page (`/courts`) opens.
 2. The user sees the available courts and the filters **"Playing surface"** and **"Indoor/outdoor"**. The user selects the preferred playing surface, such as clay or hardcourt, and the preferred setting, indoor or outdoor.
