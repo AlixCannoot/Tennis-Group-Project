@@ -1,5 +1,6 @@
 # Decision: an integration
 Written by Alix
+
 Whether the site connects to another service, and to which. Its reader comes later, with one
 question: can I change this, and what happens if I do?
 
