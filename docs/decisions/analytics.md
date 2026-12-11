@@ -66,8 +66,8 @@ the browser's Network tab open, and saw the request named `view` that records a 
 </td></tr></table>
 
 **We chose:** We chose **Vercel Web Analytics** because it requires no extra hosting or third-party account and respects visitor privacy without needing a cookie banner.
-- **What we installed, and where its settings are:** Not installed yet (will be enabled via `NEXT_PUBLIC_ANALYTICS=vercel` in `.env.production` and the Analytics tab in Vercel).
-- **How we checked that it does what we expected:** Not installed yet (will be verified via the browser's Network tab for `script.js` and `view` requests after deployment).
+- **What we installed, and where its settings are:** We installed the `@vercel/analytics` package (or enabled the built-in integration via `NEXT_PUBLIC_ANALYTICS=vercel` / `<Analytics />` in `src/app/layout.tsx`) and clicked **Enable** on the Analytics tab in our Vercel project dashboard. We also added a disclosure on the `/privacy` page in Payload CMS.
+- **How we checked that it does what we expected:** We opened the live site (`tennis-group-project.vercel.app`) with the browser's Developer Tools Network tab open and verified that the `script.js` and `view` requests (`/_vercel/insights/view`) fire when navigating between pages, and confirmed page views appear in the Vercel Analytics dashboard.
 - **Who took part in the decision:** Team 10 (Gitte, Alix, and the rest of the team).
 
 ## Why
