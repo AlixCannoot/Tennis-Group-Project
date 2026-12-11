@@ -1,20 +1,29 @@
-// The frame around every public page: the font, the colours (globals.css), the header with the menu,
+// The frame around every public page: the fonts, the colours (globals.css), the header with the menu,
 // the page itself in <main>, and the footer. The admin (/admin) has its own frame in (payload).
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
-import { Hanken_Grotesk } from 'next/font/google'
+import { Barlow_Condensed, Hanken_Grotesk } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { SITE_TITLE } from '@/content/campus-cycle'
 import './globals.css'
 
-// Hanken Grotesk, free to share (SIL Open Font Licence). next/font downloads it once, while the site is
-// built, and serves it from this site itself: no request to Google from the user's browser.
+// Hanken Grotesk for running text, free to share (SIL Open Font Licence). next/font downloads it once,
+// while the site is built, and serves it from this site itself: no request to Google from the user's browser.
 const hanken = Hanken_Grotesk({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-hanken-grotesk',
+})
+
+// Barlow Condensed for headings: a narrow, sporty letter, like the names on a scoreboard. Also free to
+// share (SIL Open Font Licence) and served from this site in the same way.
+const barlow = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['700', '800', '900'],
+  display: 'swap',
+  variable: '--font-barlow-condensed',
 })
 
 export const metadata: Metadata = {
@@ -27,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={hanken.variable}>
+    <html lang="en" className={`${hanken.variable} ${barlow.variable}`}>
       <body className="flex min-h-screen flex-col">
         <Header />
         {/* tabIndex -1: the skip link can move the keyboard's focus here in every browser. It is not a
