@@ -1,5 +1,5 @@
-// The courts, /courts, with a filter in the address: /courts?equipment=floodlights lists only the courts
-// that have that facility. The filter is a plain form that sends with GET, so it works without
+// The courts, /courts, with a filter in the address: /courts?equipment=ball-machine lists only the courts
+// that have that equipment. The filter is a plain form that sends with GET, so it works without
 // JavaScript, the Back button returns to it, and a filtered list can be bookmarked or shared.
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
@@ -21,7 +21,7 @@ const COURTS_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
   title: 'Courts',
-  description: 'The tennis courts of Tennis club Grand Slam, with the facilities of each court.',
+  description: 'The tennis courts of Tennis club Grand Slam, with the equipment of each court.',
 }
 
 // The address's ?equipment=... (Next.js passes it; a test may call the page without it).
@@ -30,7 +30,7 @@ type Props = { searchParams?: Promise<{ equipment?: string }> }
 export default async function CourtsPage({ searchParams }: Props = {}) {
   const { equipment = '' } = (await searchParams) ?? {}
   const payload = await getPayload({ config })
-  // The choices for the filter, and the one chosen (none when the address names no known facility).
+  // The choices for the filter, and the one chosen (none when the address names no known equipment).
   const choices = (await payload.find({ collection: 'equipment', sort: 'name', depth: 0, limit: 100 })).docs
   const chosen = choices.find((item) => item.slug === equipment)
   const courts = (
@@ -50,9 +50,9 @@ export default async function CourtsPage({ searchParams }: Props = {}) {
 
       <form method="get" className="flex flex-wrap items-end gap-3">
         <div className="grid gap-2">
-          <Label htmlFor="equipment">Facility</Label>
+          <Label htmlFor="equipment">Equipment</Label>
           <NativeSelect id="equipment" name="equipment" defaultValue={chosen?.slug ?? ''}>
-            <NativeSelectOption value="">Any facility</NativeSelectOption>
+            <NativeSelectOption value="">Any equipment</NativeSelectOption>
             {choices.map((item) => (
               <NativeSelectOption key={item.id} value={item.slug}>
                 {item.name}
