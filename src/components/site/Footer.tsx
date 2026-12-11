@@ -12,7 +12,7 @@ import { SITE_NAME } from '@/content/campus-cycle'
 const LINKS = [
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
-  { href: '/opening-hours', label: 'Opening hours' },
+  { href: '/opening-hours', label: 'Opening Hours' },
   { href: '/privacy', label: 'Privacy' },
 ]
 
