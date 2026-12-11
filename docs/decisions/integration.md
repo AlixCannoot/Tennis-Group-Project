@@ -134,7 +134,6 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 ## Review when
 
 <table width="100%"><tr></tr><tr><td>
-We review this decision if Tennis Club Grand Slam moves to a new address, if OpenStreetMap changes its embed URL format or stops loading reliably on the live site, or if the club decides to offer multi-location directions.
 
 **Guidance.** Name the event that should make someone look at this decision again. One line is
 enough.
@@ -143,4 +142,4 @@ enough.
 
 </td></tr></table>
 
-TODO: when to review it.
+We review this decision if Tennis Club Grand Slam moves to a new address, if OpenStreetMap changes its embed URL format or stops loading reliably on the live site, or if the club decides to offer multi-location directions.
