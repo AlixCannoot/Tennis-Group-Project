@@ -13,7 +13,7 @@ import './globals.css'
 // while the site is built, and serves it from this site itself: no request to Google from the user's browser.
 const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: 'variable',
   display: 'swap',
   variable: '--font-dm-sans',
 })
