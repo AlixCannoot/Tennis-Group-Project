@@ -5,7 +5,7 @@
  * reaches every page. Tailwind CSS reads the @theme block below and turns each token into classes:
  * --color-ink gives text-ink, bg-ink and border-ink; --spacing-section gives py-section; and so on.
  *
- * Tennis club Grand Slam: dark court green for text, a chalk-white canvas, clay as the brand colour,
+ * Tennis Club Grand Slam: dark court green for text, a chalk-white canvas, clay as the brand colour,
  * and four accents that keep the starter's names: mint is grass green, purple is hard-court blue,
  * coral is clay, yellow is the ball. Corners are tighter than the starter's, like the lines of a court.
  * Text on a coloured background stays ink, and every text colour reaches at least 4.5:1 contrast.
@@ -16,28 +16,28 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: Tennis club Grand Slam */
-  --color-ink: #0b3b2e;
-  --color-ink-soft: #4b5f57;
-  --color-canvas: #fbfaf6;
-  --color-line: #d3dccf;
-  --color-link: #1d4e9e;
-  --color-focus: #1d4e9e;
-  --color-blue-tint: #e8eef8;
+  /* Colour: Tennis Club Grand Slam */
+--color-ink: #0f3d2e;
+  --color-ink-soft: #435950;
+  --color-canvas: #faf8f4;
+  --color-line: #cfd8ce;
+  --color-link: #1f5a8a;
+  --color-focus: #1f5a8a;
+  --color-blue-tint: #e7eff6;
 
-  --color-mint: #5fcf8c;
-  --color-mint-tint: #bde9cd;
-  --color-mint-wash: #eaf6ee;
-  --color-purple: #7fa8f2;
-  --color-purple-tint: #cddcfa;
-  --color-purple-wash: #edf2fc;
-  --color-coral: #f0875a;
-  --color-coral-tint: #f8c9b2;
-  --color-coral-wash: #fcefe7;
-  --color-yellow: #d4ec2f;
-  --color-yellow-tint: #eef8a6;
-  --color-yellow-wash: #f8fcdc;
-
+  --color-mint: #4fb380;
+  --color-mint-tint: #bce4ce;
+  --color-mint-wash: #e6f2eb;
+  --color-purple: #5a9bd5;
+  --color-purple-tint: #c6ddf2;
+  --color-purple-wash: #ebf3fa;
+  --color-coral: #c85a32;
+  --color-coral-tint: #efc4b2;
+  --color-coral-wash: #f9ede8;
+  --color-yellow: #d9ef3f;
+  --color-yellow-tint: #f1f9b0;
+  --color-yellow-wash: #f9fce0;
+  
   /* The site's signature colour: clay, like our courts. */
   --color-brand: var(--color-coral);
 
@@ -53,9 +53,9 @@
   --color-info-wash: var(--color-blue-tint);
 
   /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-barlow-condensed), system-ui, sans-serif;
-  --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
-  --font-sans: var(--font-body);
+ --font-heading: var(--font-anton), system-ui, sans-serif;
+ --font-body: var(--font-dm-sans), system-ui, sans-serif;
+ --font-sans: var(--font-body);
 
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.5;
@@ -149,7 +149,7 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    font-weight: 850;
+    font-weight: 800;
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
