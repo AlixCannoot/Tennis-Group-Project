@@ -2,7 +2,7 @@
 // the page itself in <main>, and the footer. The admin (/admin) has its own frame in (payload).
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
-import { Barlow_Condensed, Hanken_Grotesk } from 'next/font/google'
+import { DM_Sans, Anton } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
@@ -11,19 +11,20 @@ import './globals.css'
 
 // Hanken Grotesk for running text, free to share (SIL Open Font Licence). next/font downloads it once,
 // while the site is built, and serves it from this site itself: no request to Google from the user's browser.
-const hanken = Hanken_Grotesk({
+const dmSans = DM_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '700'],
   display: 'swap',
-  variable: '--font-hanken-grotesk',
+  variable: '--font-dm-sans',
 })
 
-// Barlow Condensed for headings: a narrow, sporty letter, like the names on a scoreboard. Also free to
-// share (SIL Open Font Licence) and served from this site in the same way.
-const barlow = Barlow_Condensed({
+// Anton for headings: bold, impactful and sporty, like a modern sports poster.
+// Free to share (SIL Open Font Licence) and served from this site itself.
+const anton = Anton({
   subsets: ['latin'],
-  weight: ['700', '800', '900'],
+  weight: ['400'],
   display: 'swap',
-  variable: '--font-barlow-condensed',
+  variable: '--font-anton',
 })
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${hanken.variable} ${barlow.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${anton.variable}`}>
       <body className="flex min-h-screen flex-col">
         <Header />
         {/* tabIndex -1: the skip link can move the keyboard's focus here in every browser. It is not a
