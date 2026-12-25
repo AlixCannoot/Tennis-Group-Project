@@ -31,7 +31,7 @@ export default async function PlainPageRoute({ params }: Props) {
           </div>
           <div className="lg:pt-4">
             <img
-              src="/api/media/file/tennis-court_2.jpg"
+              src="/api/media/file/tennis-court.jpg?v=2"
               alt="Aerial view of empty green tennis courts with crisp white lines, black nets, and a chain-link fence separating them in sunlight."
               className="aspect-[4/3] w-full max-w-sm justify-self-center rounded-panel object-cover lg:justify-self-end"
             />
