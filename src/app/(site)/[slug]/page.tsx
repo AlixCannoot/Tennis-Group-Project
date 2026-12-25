@@ -22,5 +22,19 @@ export default async function PlainPageRoute({ params }: Props) {
   if (slug === 'home') permanentRedirect('/')
   const page = await findPage(slug)
   if (!page) notFound()
-  return <PlainPage page={page} />
+
+  return (
+    <>
+      {slug === 'about' && (
+        <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 lg:px-8">
+          <img
+            src="/api/media/file/tennis-court.jpg"
+            alt="Aerial view of a tennis player holding a racket on a green court, casting a long shadow across the white lines in dramatic sunlight and shadow."
+            className="aspect-[16/9] w-full rounded-panel object-cover"
+          />
+        </div>
+      )}
+      <PlainPage page={page} />
+    </>
+  )
 }

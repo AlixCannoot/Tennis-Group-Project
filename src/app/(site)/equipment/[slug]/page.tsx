@@ -28,32 +28,57 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function EquipmentPage({ params }: Props) {
-  const equipment = await findEquipment((await params).slug)
+  const { slug } = await params
+  const equipment = await findEquipment(slug)
   if (!equipment) notFound()
 
   const courts = (equipment.rooms?.docs ?? []).filter(
     (court) => typeof court === 'object',
   )
 
+  const nameLower = equipment.name.toLowerCase()
+  const image =
+    nameLower.includes('ball')
+      ? {
+          src: '/api/media/file/tennis-ball.jpg',
+          alt: 'Close-up of a yellow tennis ball resting on a green tennis court next to a black net.',
+        }
+      : nameLower.includes('racket')
+        ? {
+            src: '/api/media/file/tennis-rackets.jpeg',
+            alt: 'Two tennis rackets and four yellow tennis balls lying on the white lines of a sunlit red clay court.',
+          }
+        : null
+
   return (
-<div className="grid gap-block pb-6">
-<PageTitle title={equipment.name} intro={equipment.description} />
+    <div className="grid gap-block pb-6">
+      <PageTitle title={equipment.name} intro={equipment.description} />
+
+      {image && (
+        <div className="px-6 sm:px-10 lg:px-14">
+          <img
+            src={image.src}
+            alt={image.alt}
+            className="aspect-[16/9] w-full max-w-2xl rounded-panel object-cover"
+          />
+        </div>
+      )}
 
       <section aria-labelledby="courts" className="grid gap-3 px-6 sm:px-10 lg:px-14">
-<h2 id="courts" className="text-2xl">
+        <h2 id="courts" className="text-2xl">
           {courts.length === 0
             ? 'No tennis court has this equipment yet'
             : `Tennis courts with ${equipment.name}`}
-</h2>
+        </h2>
 
         <ul className="grid gap-1">
           {courts.map((court) => (
-<li key={court.id}>
-<Link href={`/courts/${court.slug}`}>{court.name}</Link>
-</li>
+            <li key={court.id}>
+              <Link href={`/courts/${court.slug}`}>{court.name}</Link>
+            </li>
           ))}
-</ul>
-</section>
-</div>
+        </ul>
+      </section>
+    </div>
   )
 }
