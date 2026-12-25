@@ -12,12 +12,13 @@ const nextConfig: NextConfig = {
   // Cycle example, the starter's tests of the example are left out (scripts/lib/starterTests.mjs).
   ...(starterTests() === 'site' ? { typescript: { tsconfigPath: SITE_TSCONFIG } } : {}),
   images: {
-    localPatterns: [
-      {
-        pathname: '/api/media/file/**',
-      },
-    ],
-  },
+      unoptimized: true,
+      localPatterns: [
+        {
+          pathname: '/api/media/file/**',
+        },
+      ],
+    },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
