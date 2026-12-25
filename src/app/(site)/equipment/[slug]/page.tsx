@@ -50,35 +50,34 @@ export default async function EquipmentPage({ params }: Props) {
           }
         : null
 
-  return (
+return (
     <div className="grid gap-block pb-6">
       <PageTitle title={equipment.name} intro={equipment.description} />
 
-      {image && (
-        <div className="px-6 sm:px-10 lg:px-14">
+      <div className="grid gap-8 px-6 sm:px-10 lg:grid-cols-2 lg:items-start lg:px-14">
+        <section aria-labelledby="courts" className="grid gap-3">
+          <h2 id="courts" className="text-2xl">
+            {courts.length === 0
+              ? 'No tennis court has this equipment yet'
+              : `Tennis courts with ${equipment.name}`}
+          </h2>
+
+          <ul className="grid gap-1">
+            {courts.map((court) => (
+              <li key={court.id}>
+                <Link href={`/courts/${court.slug}`}>{court.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {image && (
           <img
             src={image.src}
             alt={image.alt}
-            className="aspect-[16/9] w-full max-w-2xl rounded-panel object-cover"
+            className="aspect-[16/9] w-full max-w-md justify-self-start rounded-panel object-cover lg:justify-self-end"
           />
-        </div>
-      )}
-
-      <section aria-labelledby="courts" className="grid gap-3 px-6 sm:px-10 lg:px-14">
-        <h2 id="courts" className="text-2xl">
-          {courts.length === 0
-            ? 'No tennis court has this equipment yet'
-            : `Tennis courts with ${equipment.name}`}
-        </h2>
-
-        <ul className="grid gap-1">
-          {courts.map((court) => (
-            <li key={court.id}>
-              <Link href={`/courts/${court.slug}`}>{court.name}</Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+        )}
+      </div>
     </div>
   )
-}
