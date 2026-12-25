@@ -1,6 +1,6 @@
 # Test report
 
-Written by Gitte
+Written by Gitte & Alix
 
 What you learned by watching people use your site. It is read by whoever decides whether the site can
 go live, and later by whoever improves it.
@@ -86,8 +86,10 @@ Finding: 1
 - Fixed or not fixed: Fixed, because clarifying input constraints prevents avoidable validation errors during the primary booking task.
 - What we changed: Added visible helper text ("Enter 1 to 4 players (e.g. 2 for singles, 4 for doubles).") linked via `aria-describedby` and a `placeholder="2"` attribute to the optional player-count field in `src/components/site/BookingForm.tsx`.
 - Pull request: #9
-- Retest: Planned before the final hand-in with a fellow learner outside the team to verify the updated booking form and test our second user task.
+- Retest: 25 December 2026 with a family member: the updated booking form clearly showed the 1 to 4 player limit, and the tester completed the booking without hesitating or triggering a validation error.
 
+Finding: 2
+- Fixed or not fixed: Not fixed in this release, because keeping the courts overview page clean and scannable took priority over showing full equipment lists per card. Equipment remains accessible on each court detail page and via the equipment pages (many-to-many links).
 
 ## The release check
 
@@ -104,10 +106,11 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 
 </td></tr></table>
 
-- **Device and browser:** MacBook Air with Safari and iPhone with Safari (full two-task check not run yet).
-- **What we found with the keyboard only, and at phone width:** At phone width, the court overview and booking form layout display cleanly without sideways scrolling; keyboard-only navigation and the second user task are not run yet.
-- **Our decision:** Not run yet (planned for the final hand-in once both user tasks are complete).
-
+- **Device and browser:** MacBook Air with Safari, iPhone with Safari and a Windows laptop with Chrome
+- **What we found with the keyboard only, and at phone width:**
+  - Keyboard only: Both user tasks completed using only `Tab`, `Shift+Tab`, and `Enter`. All navigation links, court cards, time slots, and booking form fields are reachable with visible focus.
+  - Phone width (390 px in DevTools): Both user tasks completed cleanly without sideways scrolling. Text is readable and buttons and form fields fit the screen.
+- **Our decision:** Release, with one follow-up: test on a real mobile device over a slow mobile network (3G/4G).
 ## Not tested yet
 
 <table width="100%"><tr></tr><tr><td>
@@ -121,5 +124,5 @@ because of it. One or two rows are enough.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-External participant outside the team | Someone unfamiliar with our site may interpret navigation labels or court descriptions differently than a team member did in the self-test. |
-| Keyboard-only navigation (without mouse or trackpad) | Focus order or visible focus rings could make tabbing through time slots, form fields, and buttons difficult. |
+|Real mobile device on a slow mobile network (3G/4G) |Images or time slot data could load slowly on a poor connection outside Wi-Fi. |
+
